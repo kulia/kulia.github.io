@@ -345,6 +345,21 @@
       text-transform: uppercase;
     }
 
+    /* Quiet, but a step darker than the footer text: it must stay findable */
+    .footer-link {
+      font-size: 0.625rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      color: var(--muted);
+      text-transform: uppercase;
+      text-decoration: none;
+    }
+
+    .footer-link:hover,
+    .footer-link:focus-visible {
+      color: var(--warm);
+    }
+
     /* ── Gilded edition (kaos / 23. mai) ── */
     .monogram-fill,
     .title-name,
@@ -487,7 +502,7 @@
         <div class="orn-diamond"></div>
         <div class="orn-line"></div>
       </div>
-      <p class="tagline">Privat investeringsselskap</p>
+      <p class="tagline" data-de="Private Beteiligungsgesellschaft">Privat investeringsselskap</p>
     </div>
 
     <!-- Footer -->
@@ -499,12 +514,26 @@
           <div class="footer-diamond"></div>
           <div class="footer-line"></div>
         </div>
-        <span class="footer-text footer-text-right">Norge</span>
+        <span class="footer-text footer-text-right" data-de="Norwegen">Norge</span>
       </div>
-      <div class="footer-legal">Kulia Holding AS &middot; Org.nr 936&thinsp;203&thinsp;825</div>
+      <div class="footer-legal" data-de="Kulia Holding AS · Org.-Nr. 936&thinsp;203&thinsp;825">Kulia Holding AS &middot; Org.nr 936&thinsp;203&thinsp;825</div>
+      <a class="footer-link" href="/impressum/">Impressum</a>
     </footer>
 
   </div>
+
+  <script>
+    // Tysk for besøkende med tysk som førstespråk i nettleseren
+    (function () {
+      const lang = (navigator.languages && navigator.languages[0]) || navigator.language || '';
+      if (!/^de\b/i.test(lang)) return;
+      document.documentElement.lang = 'de';
+      document.title = 'Kulia Holding — Private Beteiligungsgesellschaft';
+      document.querySelector('meta[name="description"]').content =
+        'Die Kulia Holding AS ist eine private Beteiligungsgesellschaft mit Sitz in Lillesand, Norwegen. Org.-Nr. 936 203 825.';
+      for (const el of document.querySelectorAll('[data-de]')) el.textContent = el.dataset.de;
+    })();
+  </script>
 
   <script>
     (function () {
